@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>시간의 강</title>
+  <meta name="theme-color" content="#2b2118">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 시작 화면 -->
+    <section id="screen-title" class="screen">
+      <div class="title-card pixel-box">
+        <div class="title-river" aria-hidden="true"></div>
+        <h1>시간의 강</h1>
+        <p class="subtitle">작은 마을에서 첫 나라까지, 우리 역사를 거슬러 올라가요</p>
+        <label class="field-label" for="input-name">족장 이름</label>
+        <input id="input-name" maxlength="10" placeholder="예: 별빛 족장" autocomplete="off">
+        <p class="field-label">학년을 골라요</p>
+        <div class="grade-pick">
+          <button class="btn grade" data-grade="easy"><b>3~4학년</b><span>O/X 퀴즈 · 쉬움</span></button>
+          <button class="btn grade" data-grade="normal"><b>5~6학년</b><span>4지선다 · 보통</span></button>
+        </div>
+        <button id="btn-continue" class="btn ghost hidden">이어서 하기</button>
+        <p class="tiny">1시대: 선사와 고조선 · 1인 모드 시범판</p>
+      </div>
+    </section>
+
+    <!-- 게임 화면 -->
+    <section id="screen-game" class="screen hidden">
+      <header class="topbar">
+        <div class="era-badge pixel-box"><span id="era-stage">구석기</span><small id="era-turn">1세대</small></div>
+        <div id="resources" class="resources"></div>
+        <button id="btn-menu" class="btn icon" aria-label="메뉴">☰</button>
+      </header>
+
+      <div id="map" class="map pixel-box" aria-label="마을 지도"></div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="jobs">👥 일 나누기</button>
+        <button class="tab" data-tab="build">🛖 짓기</button>
+        <button class="tab" data-tab="invent">💡 발명</button>
+        <button class="tab" data-tab="gate">🚪 시대의 문</button>
+        <button class="tab" data-tab="book">📖 도감</button>
+      </nav>
+      <div id="panel" class="panel pixel-box"></div>
+
+      <footer class="actionbar">
+        <button id="btn-torch" class="btn torch">📚 공부 확인</button>
+        <div id="action-info" class="action-info"></div>
+        <button id="btn-next" class="btn primary">다음 세대로 ▶</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- 팝업 -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card pixel-box" id="modal-card"></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/balance.js"></script>
+  <script src="js/era1.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
